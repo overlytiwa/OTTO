@@ -1,0 +1,50 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "linux-release",
+      "displayName": "OTTO Linux Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "OTTO_SYSTEM_SDL": "OFF"
+      }
+    },
+    {
+      "name": "windows-msvc",
+      "displayName": "OTTO Windows x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/windows-msvc",
+      "cacheVariables": { "CMAKE_CONFIGURATION_TYPES": "Release" }
+    },
+    {
+      "name": "linux-core",
+      "displayName": "OTTO portable core",
+      "inherits": "linux-release",
+      "binaryDir": "${sourceDir}/build/linux-core",
+      "cacheVariables": { "OTTO_SIMULATOR": "OFF", "OTTO_LVGL": "OFF" }
+    },
+    {
+      "name": "windows-cross",
+      "displayName": "OTTO Windows x64 from Linux",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-cross",
+      "toolchainFile": "${sourceDir}/cmake/llvm-mingw.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "linux-release", "configurePreset": "linux-release" },
+    { "name": "windows-msvc", "configurePreset": "windows-msvc", "configuration": "Release" },
+    { "name": "linux-core", "configurePreset": "linux-core" },
+    { "name": "windows-cross", "configurePreset": "windows-cross" }
+  ],
+  "testPresets": [
+    { "name": "linux-release", "configurePreset": "linux-release", "output": { "outputOnFailure": true } },
+    { "name": "windows-msvc", "configurePreset": "windows-msvc", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "linux-core", "configurePreset": "linux-core", "output": { "outputOnFailure": true } }
+  ]
+}

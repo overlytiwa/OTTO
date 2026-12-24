@@ -1,0 +1,5 @@
+# ESP32-S3 port
+
+From a configured ESP-IDF 5.3 or later shell run `idf.py -C ports/esp_idf set-target esp32s3` and `idf.py -C ports/esp_idf build`. LVGL is a managed component. The desktop work did not validate an ESP-IDF build or flash hardware.
+
+Implement `otto::device::Board` in the board adapter and provide a strong `board()` factory. The stub idles with a diagnostic until a board can initialize. The selected controller determines bus, panel initialization, touch mapping, power control, Wi-Fi and microphone drivers. The display owns a 24-line XRGB tile. A driver with RGB565 can convert each pixel while copying to the panel. Keep microphone and HTTPS off the display task and enqueue touch in display pixels with timestamps from the ESP monotonic clock. Use `release(id)` to discard completed PCM after submission without cancelling the new request. Cancel capture on power-down and verify response bounds before forwarding to the shared interaction. Use build-local endpoint settings and server-side provider credentials. Profile task stack, memory, dimming and frame timing on the actual board.
